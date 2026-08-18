@@ -61,7 +61,7 @@ namespace ApplicationConfiguration
                 Console.WriteLine($"[DEBUG] Начинается умножение чисел : {firstNumber}, {secondNumber}");
             }
 
-            double result = firstNumber - secondNumber;
+            double result = firstNumber * secondNumber;
 
             if (AppConfig.EnableLogging)
             {
