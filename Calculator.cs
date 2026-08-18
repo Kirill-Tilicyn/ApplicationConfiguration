@@ -28,7 +28,25 @@ namespace ApplicationConfiguration
 
         public static double Subtract(double firstNumber, double secondNumber)
         {
-            return firstNumber - secondNumber;
+
+            if (AppConfig.EnableLogging)
+            {
+                Console.WriteLine($"[LOG] Вызван Subtract c параметрами: {firstNumber}, {secondNumber}");
+            }
+
+            if (AppConfig.DebugMode)
+            {
+                Console.WriteLine($"[DEBUG] Начинается вычитание: {firstNumber}, {secondNumber}");
+            }
+
+            double result = firstNumber - secondNumber;
+
+            if (AppConfig.EnableLogging)
+            {
+                Console.WriteLine($"[LOG] Результат Subtract: {result}");
+            }
+
+            return result;
         }
 
         public static double Multiply(double firstNumber, double secondNumber)
