@@ -36,7 +36,7 @@ namespace ApplicationConfiguration
 
             if (AppConfig.DebugMode)
             {
-                Console.WriteLine($"[DEBUG] Начинается вычитание: {firstNumber}, {secondNumber}");
+                Console.WriteLine($"[DEBUG] Начинается вычитание: {secondNumber} из {firstNumber}");
             }
 
             double result = firstNumber - secondNumber;
@@ -51,7 +51,24 @@ namespace ApplicationConfiguration
 
         public static double Multiply(double firstNumber, double secondNumber)
         {
-            return firstNumber * secondNumber;
+            if (AppConfig.EnableLogging)
+            {
+                Console.WriteLine($"[LOG] Вызван Multiply c параметрами: {firstNumber}, {secondNumber}");
+            }
+
+            if (AppConfig.DebugMode)
+            {
+                Console.WriteLine($"[DEBUG] Начинается умножение чисел : {firstNumber}, {secondNumber}");
+            }
+
+            double result = firstNumber - secondNumber;
+
+            if (AppConfig.EnableLogging)
+            {
+                Console.WriteLine($"[LOG] Результат Multiply: {result}");
+            }
+
+            return result;
         }
 
         public static double Divide(double firstNumber, double secondNumber)
