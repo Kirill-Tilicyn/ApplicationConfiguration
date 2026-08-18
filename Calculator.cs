@@ -87,7 +87,7 @@ namespace ApplicationConfiguration
             {
                 if (AppConfig.EnableLogging)
                 {
-                    Console.WriteLine($"[ОШИБКА] Попытка деления на ноль!");
+                    Console.WriteLine($"[ОШИБКА] Попытка деления на ноль! Возвращено: 0");
                 }
 
                 return 0;
