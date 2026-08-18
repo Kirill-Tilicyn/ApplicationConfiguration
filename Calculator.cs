@@ -6,7 +6,24 @@ namespace ApplicationConfiguration
     {
         public static double Add(double firstNumber, double secondNumber)
         {
-            return firstNumber + secondNumber;
+            if (AppConfig.EnableLogging)
+            {
+                Console.WriteLine($"[LOG] Вызван Add c параметрами: {firstNumber}, {secondNumber}");
+            }
+
+            if (AppConfig.DebugMode)
+            {
+                Console.WriteLine($"[DEBUG] Начинается сложение чисел: {firstNumber}, {secondNumber}");
+            }
+
+            double result = firstNumber + secondNumber;
+
+            if (AppConfig.EnableLogging)
+            {
+                Console.WriteLine($"[LOG] Результат Add: {result}");
+            }
+
+            return result;
         }
 
         public static double Subtract(double firstNumber, double secondNumber)
