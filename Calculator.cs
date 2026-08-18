@@ -73,7 +73,34 @@ namespace ApplicationConfiguration
 
         public static double Divide(double firstNumber, double secondNumber)
         {
-            return firstNumber / secondNumber;
+            if (AppConfig.EnableLogging)
+            {
+                Console.WriteLine($"[LOG] Вызван Divide с параметрами: {firstNumber}, {secondNumber}");
+            }
+
+            if (AppConfig.DebugMode)
+            {
+                Console.WriteLine($"[DEBUG] Проверяю, равен ли делитель нулю...");
+            }
+
+            if (secondNumber == 0)
+            {
+                if (AppConfig.EnableLogging)
+                {
+                    Console.WriteLine($"[ОШИБКА] Попытка деления на ноль!");
+                }
+
+                return 0;
+            }
+
+            double result = firstNumber / secondNumber;
+
+            if (AppConfig.EnableLogging)
+            {
+                Console.WriteLine($"[LOG] Результат Divide: {result}");
+            }
+
+            return result;
         }
     }
 }
